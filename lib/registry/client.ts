@@ -1,3 +1,4 @@
+import { asset } from "@/lib/config";
 import { itemUrl, normalizeName, UI_REGISTRY } from "./names";
 import type { ItemResult, RegistryItem } from "./types";
 
@@ -39,5 +40,5 @@ export async function loadDependency(kind: DependencyKind, name: string): Promis
 
 export async function fetchOriginal(name: string): Promise<ItemResult> {
   const clean = normalizeName(name);
-  return clean ? get(`/originals/${clean}.json`) : { status: "missing" };
+  return clean ? get(asset(`/originals/${clean}.json`)) : { status: "missing" };
 }

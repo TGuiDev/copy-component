@@ -14,7 +14,7 @@ export function SearchBox({ autoFocus }: { autoFocus?: boolean }) {
   const deferred = useDeferredValue(query);
   const results = useMemo(() => search(items ?? [], deferred, 8), [items, deferred]);
   const show = open && query.trim() !== "";
-  const go = (name: string) => { setOpen(false); router.push(`/c/${encodeURIComponent(name)}`); };
+  const go = (name: string) => { setOpen(false); router.push(`/c?name=${encodeURIComponent(name)}`); };
 
   return (
     <form

@@ -11,7 +11,7 @@
     "originals:build": "node scripts/build-originals.mjs",
     "dev": "npm run preview:build && next dev",
     "build": "npm run preview:build && next build",
-    "start": "next start",
+    "start": "node scripts/serve.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test"

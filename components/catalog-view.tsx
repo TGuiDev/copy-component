@@ -16,12 +16,12 @@ import { SearchBox } from "./search-box";
 
 const button = "inline-block bg-carbon px-5 py-2.5 font-semibold text-white hover:bg-ink";
 
-function Cards({ items, base }: { items: { name: string; title: string; description: string }[]; base: "/c" | "/o" }) {
+function Cards({ items, base }: { items: { name: string; title: string; description: string }[]; base: "/c?name=" | "/o/" }) {
   return (
     <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {items.map((i) => (
         <li key={i.name} className="flex">
-          <Link href={`${base}/${i.name}`} className="flex-1 border border-line bg-white-copy p-5 hover:border-ink">
+          <Link href={`${base}${i.name}`} className="flex-1 border border-line bg-white-copy p-5 hover:border-ink">
             <span className="font-semibold">{i.title}</span>
             <span className="mt-1 line-clamp-2 text-sm text-soft">{i.description}</span>
           </Link>
@@ -49,12 +49,12 @@ function Pro({ name, index }: { name: string; index: IndexItem[] | null }) {
       <section className="mt-12">
         <h2 className="text-2xl font-bold tracking-tight">{own.match ? "Originais do mesmo tipo" : "Originais que podem servir"}</h2>
         {!own.match && <p className="mt-1 text-soft">Ainda não temos um original desta categoria.</p>}
-        <Cards items={own.items} base="/o" />
+        <Cards items={own.items} base="/o/" />
       </section>
       <section className="mt-12">
         <h2 className="text-2xl font-bold tracking-tight">Gratuitos parecidos no Shadcnblocks</h2>
         {similar === null ? <p role="status" className="mt-3 text-soft">Procurando…</p>
-          : similar.length ? <Cards items={similar} base="/c" />
+          : similar.length ? <Cards items={similar} base="/c?name=" />
           : <p className="mt-3 text-soft">Nenhum entre os que verificamos nesta categoria.</p>}
       </section>
     </>
@@ -89,7 +89,7 @@ export function CatalogView({ name: raw }: { name: string }) {
           <section className="mb-12">
             <h2 className="text-2xl font-bold tracking-tight">Exemplos prontos com esta peça</h2>
             <p className="mt-1 text-soft">Sozinha, ela pode precisar de dados para aparecer. Alguns exemplos podem ser Pro.</p>
-            <Cards items={examples} base="/c" />
+            <Cards items={examples} base="/c?name=" />
           </section>
         )}
         <ComponentView item={item} derived={DERIVED_FORMATS} />
@@ -106,7 +106,7 @@ export function CatalogView({ name: raw }: { name: string }) {
       <div className="pt-6">
         <h1 className="text-4xl font-extrabold tracking-tight">Não existe um componente “{raw}”</h1>
         <div className="mt-8 max-w-xl"><SearchBox /></div>
-        {near.length > 0 && <section className="mt-12"><h2 className="text-2xl font-bold tracking-tight">Nomes próximos</h2><Cards items={near} base="/c" /></section>}
+        {near.length > 0 && <section className="mt-12"><h2 className="text-2xl font-bold tracking-tight">Nomes próximos</h2><Cards items={near} base="/c?name=" /></section>}
       </div>
     );
   }
@@ -121,7 +121,7 @@ export function CatalogView({ name: raw }: { name: string }) {
       <button className={`${button} mt-6`} onClick={load}>Tentar de novo</button>
       <section className="mt-12">
         <h2 className="text-2xl font-bold tracking-tight">Enquanto isso, nossos originais</h2>
-        <Cards items={alternativesFor(categoryOf(name ?? "")).items} base="/o" />
+        <Cards items={alternativesFor(categoryOf(name ?? "")).items} base="/o/" />
       </section>
     </div>
   );

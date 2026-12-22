@@ -1,10 +1,11 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import { asset } from "@/lib/config";
 import type { IndexItem } from "@/lib/registry/types";
 
 let pending: Promise<IndexItem[]> | null = null;
 export function loadIndex(): Promise<IndexItem[]> {
-  pending ??= fetch("/api/index").then((r) => {
+  pending ??= fetch(asset("/catalog.json")).then((r) => {
     if (!r.ok) throw new Error(String(r.status));
     return r.json();
   }).catch((e) => { pending = null; throw e; });

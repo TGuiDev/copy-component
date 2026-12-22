@@ -18,7 +18,7 @@ const items: Record<string, [number, unknown]> = {
 
 /** Registry simulado: só código escrito para os testes. */
 export async function mockRegistry(page: Page) {
-  await page.route("**/api/index", (r) => r.fulfill({ json: Object.keys(items).concat("hero225").map((name) => ({ name, title: `Título ${name}`, description: "Descrição", category: name.replace(/\d+$/, "") })) }));
+  await page.route("**/catalog.json", (r) => r.fulfill({ json: Object.keys(items).concat("hero225").map((name) => ({ name, title: `Título ${name}`, description: "Descrição", category: name.replace(/\d+$/, "") })) }));
   await page.route("https://www.shadcnblocks.com/r/*.json", (r) => {
     const [status, json] = items[r.request().url().match(/r\/(.+)\.json/)![1]] ?? [404, {}];
     return r.fulfill({ status, json, headers: { "access-control-allow-origin": "*" } });

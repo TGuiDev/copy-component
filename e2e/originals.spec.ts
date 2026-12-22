@@ -5,7 +5,7 @@ import { mockRegistry } from "./helpers";
 for (const { name } of originals) {
   test(`${name}: dois temas e três larguras`, async ({ page }) => {
     await mockRegistry(page);
-    await page.goto(`/o/${name}`);
+    await page.goto(`./o/${name}`);
     for (const theme of ["Claro", "Escuro"]) {
       await page.getByRole("button", { name: theme }).click();
       for (const width of ["Celular", "Tablet", "Desktop"]) {

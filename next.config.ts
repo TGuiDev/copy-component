@@ -1,21 +1,9 @@
 import type { NextConfig } from "next";
 
+// Site estático: `next build` gera a pasta out/. No GitHub Pages ele fica em /<repositório>.
 const config: NextConfig = {
+  output: "export",
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   turbopack: { root: import.meta.dirname },
-  poweredByHeader: false,
-  async headers() {
-    return [
-      { source: "/:path*", headers: [
-        { key: "X-Content-Type-Options", value: "nosniff" },
-        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-        { key: "X-Frame-Options", value: "SAMEORIGIN" },
-      ] },
-      // A prévia executa código de terceiros: fica sem origem própria mesmo se aberta fora do iframe.
-      { source: "/preview/:path*", headers: [
-        { key: "Access-Control-Allow-Origin", value: "*" },
-        { key: "Content-Security-Policy", value: "sandbox allow-scripts; frame-ancestors 'self'" },
-      ] },
-    ];
-  },
 };
 export default config;

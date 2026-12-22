@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { asset } from "@/lib/config";
 import type { PreviewMessage, RenderRequest } from "@/lib/preview-protocol";
 
 export type Source = { modules: Record<string, string>; entry: string };
@@ -32,7 +33,7 @@ export function capture(source: Source, dark: boolean): Promise<{ html: string; 
       if (m.type === "error") finish(() => reject(new Error(m.message)));
     });
     const timer = setTimeout(() => finish(() => reject(new Error("O exemplo demorou demais para carregar"))), 30_000);
-    frame.src = "/preview/index.html";
+    frame.src = asset("/preview/index.html");
     document.body.append(frame);
   });
 }
@@ -46,7 +47,7 @@ function Frame({ source, dark, title }: { source: Source; dark: boolean; title: 
       if (m.type === "rendered") setState({ status: "ok" });
       if (m.type === "error") setState({ status: "error", message: m.message });
     });
-    frame.src = "/preview/index.html";
+    frame.src = asset("/preview/index.html");
     return stop;
   }, [source, dark]);
   return (

@@ -20,17 +20,24 @@ npm test
 ```
 
 ```bash
-npm run build && npm run e2e
+NEXT_PUBLIC_BASE_PATH=/copy-component npm run build && NEXT_PUBLIC_BASE_PATH=/copy-component npm run e2e
 ```
 
 ## Como funciona
 
-- `app/api/index`: nomes e descrições do registry, renovados uma vez por dia. Nenhum código deles fica no servidor.
+- `app/catalog.json`: nomes e descrições do registry, gerados no build. Nenhum código deles é hospedado.
 - `lib/registry`: o navegador busca o código direto no registry e resolve as dependências. Resposta 401 significa Pro, e nada além do status é lido.
 - `preview/`: runtime que executa o componente em um iframe isolado. Para aceitar outro pacote npm, instale-o e acrescente uma linha em `preview/modules.ts`.
 - `originals/`: 20 componentes próprios. Depois de editar, rode `npm run originals:build`.
 
 `NEXT_PUBLIC_DERIVED_FORMATS=false` no build desliga JSX e HTML para os itens do Shadcnblocks.
+
+## Publicar no GitHub Pages
+
+1. Em **Settings → Pages**, escolha **GitHub Actions** em **Source**.
+2. Em **Actions → Site**, clique em **Run workflow**.
+
+Depois disso, cada push no branch padrão publica o site, e o catálogo é renovado todo dia.
 
 ## Antes de publicar
 

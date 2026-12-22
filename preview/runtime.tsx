@@ -119,10 +119,12 @@ addEventListener("click", (e) => {
 }, true);
 addEventListener("submit", (e) => e.preventDefault(), true);
 
+// Só executa código sem origem própria (iframe com sandbox). Aberta direto, a página fica inerte.
+const isolated = self.origin === "null" && parent !== self;
 let started = false;
 addEventListener("message", (e: MessageEvent<RenderRequest>) => {
-  if (e.source !== parent || e.data?.type !== "render" || started) return;
+  if (!isolated || e.source !== parent || e.data?.type !== "render" || started) return;
   started = true;
   render(e.data).catch(fail);
 });
-send({ type: "ready" });
+if (isolated) send({ type: "ready" });

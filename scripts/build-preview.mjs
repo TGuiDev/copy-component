@@ -25,8 +25,8 @@ await writeFile(join(out, "index.html"), `<!doctype html>
 <style type="text/tailwindcss">@import "tailwindcss";
 ${animate}
 ${theme}</style>
-<script src="/preview/tailwind.js"></script>
+<script src="./tailwind.js"></script>
 </head>
-<body><div id="root"></div><script type="module" crossorigin src="/preview/runtime.js"></script></body>
+<body><div id="root"></div><script type="module" crossorigin src="./runtime.js"></script></body>
 </html>
 `);
