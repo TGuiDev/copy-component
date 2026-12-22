@@ -22,6 +22,7 @@ export const modules: Record<string, Loader> = {
   recharts: () => import("recharts"),
   "date-fns": () => import("date-fns"),
   "react-day-picker": () => import("react-day-picker"),
+  "react-fast-marquee": () => import("react-fast-marquee"),
   vaul: () => import("vaul"),
   sonner: () => import("sonner"),
   cmdk: () => import("cmdk"),

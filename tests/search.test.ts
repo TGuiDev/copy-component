@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { categoryOf } from "@/lib/categories";
 import { slimIndex } from "@/lib/registry/index-source";
 import { normalizeName } from "@/lib/registry/names";
-import { search } from "@/lib/search";
+import { examplesOf, search } from "@/lib/search";
 
 describe("normalizeName", () => {
   it.each([
@@ -45,4 +45,10 @@ describe("índice e busca", () => {
     expect(search(items, "hero", 1)).toHaveLength(1);
     expect(search(items, "  ")).toEqual([]);
   });
+});
+
+describe("examplesOf", () => {
+  const items = ["poll", "poll-poll-basic-1", "poll-poll-basic-2", "pollution-1"].map((name) => ({ name, title: "", description: "", category: "poll" }));
+  it("acha os exemplos de uma peça", () => expect(examplesOf(items, "poll").map((i) => i.name)).toEqual(["poll-poll-basic-1", "poll-poll-basic-2"]));
+  it("bloco comum não tem exemplos", () => expect(examplesOf(items, "hero1")).toEqual([]));
 });

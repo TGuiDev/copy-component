@@ -33,3 +33,7 @@ export function closest(items: IndexItem[], name: string, limit = 6): IndexItem[
   }
   return [];
 }
+
+/** Peças avulsas ("poll") têm exemplos prontos no registry com o nome repetido ("poll-poll-basic-1"). */
+export const examplesOf = (items: IndexItem[], name: string, limit = 6) =>
+  items.filter((i) => i.name.startsWith(`${name}-${name}-`)).slice(0, limit);

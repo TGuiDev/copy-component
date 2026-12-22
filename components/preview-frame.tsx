@@ -57,7 +57,8 @@ function Frame({ source, dark, title }: { source: Source; dark: boolean; title: 
           {state.status === "loading" ? "Montando o exemplo…" : (
             <div className="max-w-xl">
               <p className="font-bold">O exemplo não pôde ser exibido</p>
-              <p className="mt-2 text-soft">{state.message}. O código em TSX e JSX continua disponível abaixo.</p>
+              <p className="mt-2 text-soft">O componente pode precisar de dados que não vêm com ele. O código em TSX e JSX continua disponível abaixo.</p>
+              <p className="mt-4 font-mono text-sm break-words">{state.message}</p>
             </div>
           )}
         </div>

@@ -7,7 +7,7 @@ import { DERIVED_FORMATS } from "@/lib/config";
 import { fetchItem } from "@/lib/registry/client";
 import { itemUrl, normalizeName, officialUrl } from "@/lib/registry/names";
 import type { IndexItem, ItemResult } from "@/lib/registry/types";
-import { closest } from "@/lib/search";
+import { closest, examplesOf } from "@/lib/search";
 import { findSimilar } from "@/lib/similar";
 import { loadIndex } from "@/lib/use-index";
 import { ComponentView } from "./component-view";
@@ -76,6 +76,7 @@ export function CatalogView({ name: raw }: { name: string }) {
   if (result.status === "pro") return <Pro name={name!} index={index} />;
   if (result.status === "free") {
     const { item } = result;
+    const examples = examplesOf(index ?? [], item.name);
     return (
       <>
         <Heading name={item.name} title={item.title} description={item.description}>
@@ -84,6 +85,13 @@ export function CatalogView({ name: raw }: { name: string }) {
             <a className="font-semibold underline underline-offset-4" href={officialUrl(item.name, categoryOf(item.name))}>Shadcnblocks.com</a>
           </p>
         </Heading>
+        {examples.length > 0 && (
+          <section className="mb-12">
+            <h2 className="text-2xl font-bold tracking-tight">Exemplos prontos com esta peça</h2>
+            <p className="mt-1 text-soft">Sozinha, ela pode precisar de dados para aparecer. Alguns exemplos podem ser Pro.</p>
+            <Cards items={examples} base="/c" />
+          </section>
+        )}
         <ComponentView item={item} derived={DERIVED_FORMATS} />
         <div className="mt-8">
           <h2 className="font-bold">Instalar pelo registry oficial</h2>
