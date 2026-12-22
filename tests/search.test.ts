@@ -11,6 +11,9 @@ describe("normalizeName", () => {
     ["https://www.shadcnblocks.com/r/hero1.json", "hero1"],
     ["https://www.shadcnblocks.com/block/hero1", "hero1"],
     ["@shadcnblocks/hero1", "hero1"],
+    ["https://www.shadcnblocks.com/block/hero1/?via=x#code", "hero1"],
+    ["https://www.shadcnblocks.com/blocks/hero", "hero"],
+    ["https://www.shadcnblocks.com/component/dialog/dialog-standard-4", "dialog-dialog-standard-4"],
     ["Number Flow", "number-flow"],
     ["chart-card12", "chart-card12"],
   ])("%s -> %s", (input, out) => expect(normalizeName(input)).toBe(out));

@@ -6,6 +6,8 @@ export function normalizeName(input: string): string | null {
   const s = input
     .trim()
     .toLowerCase()
+    .replace(/^((?:https?:\/\/)?(?:www\.)?shadcnblocks\.com\/[^?#]*)[?#].*$/, "$1")
+    .replace(/^(?:https?:\/\/)?(?:www\.)?shadcnblocks\.com\/component\/([^/]+)\/([^/]+)/, "$1-$2")
     .replace(/^(?:https?:\/\/)?(?:www\.)?shadcnblocks\.com\/(?:r|block|component|blocks|components)\//, "")
     .replace(/^@shadcnblocks\//, "")
     .replace(/\.json$|\/$/, "")
