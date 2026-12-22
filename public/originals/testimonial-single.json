@@ -1,0 +1,11 @@
+{
+  "name": "testimonial-single",
+  "title": "Depoimento em destaque",
+  "description": "Uma citação grande com o resultado obtido.",
+  "files": [
+    {
+      "path": "components/testimonial-single.tsx",
+      "content": "export function TestimonialSingle() {\n  return (\n    <section className=\"bg-primary py-20 text-primary-foreground md:py-28\">\n      <figure className=\"mx-auto max-w-4xl px-6\">\n        <blockquote className=\"text-2xl font-medium tracking-tight text-balance md:text-4xl\">\n          “Fechávamos o caixa em duas horas. Hoje termino antes de o último cliente sair.”\n        </blockquote>\n        <figcaption className=\"mt-10 flex flex-wrap items-end justify-between gap-6 border-t border-primary-foreground/20 pt-6\">\n          <div>\n            <p className=\"font-medium\">Caio Nunes</p>\n            <p className=\"opacity-70\">Sócio do Mercado da Vila</p>\n          </div>\n          <p className=\"text-lg\">\n            De 2 horas para <strong className=\"font-semibold\">15 minutos</strong> por dia\n          </p>\n        </figcaption>\n      </figure>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

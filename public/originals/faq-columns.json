@@ -1,0 +1,11 @@
+{
+  "name": "faq-columns",
+  "title": "Perguntas em duas colunas",
+  "description": "Todas as respostas visíveis, sem interação.",
+  "files": [
+    {
+      "path": "components/faq-columns.tsx",
+      "content": "const questions = [\n  { q: \"Qual é o prazo de entrega?\", a: \"Até 3 dias úteis nas capitais e até 7 nas demais cidades.\" },\n  { q: \"Como funciona a troca?\", a: \"Você tem 30 dias para pedir a troca, e a primeira devolução é por nossa conta.\" },\n  { q: \"Quais são as formas de pagamento?\", a: \"Pix, boleto e cartão em até 6 vezes sem juros.\" },\n  { q: \"Posso retirar na loja?\", a: \"Sim. O pedido fica pronto em 2 horas durante o horário comercial.\" },\n  { q: \"Como acompanho meu pedido?\", a: \"Pelo link enviado por e-mail assim que o pacote sai do estoque.\" },\n  { q: \"Vocês vendem no atacado?\", a: \"Sim, a partir de 20 unidades do mesmo produto.\" },\n];\n\nexport function FaqColumns() {\n  return (\n    <section className=\"py-16 md:py-24\">\n      <div className=\"mx-auto max-w-5xl px-6\">\n        <h2 className=\"text-3xl font-semibold tracking-tight md:text-4xl\">Antes de comprar</h2>\n        <dl className=\"mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2\">\n          {questions.map(({ q, a }) => (\n            <div key={q} className=\"border-t pt-5\">\n              <dt className=\"font-medium\">{q}</dt>\n              <dd className=\"mt-2 text-muted-foreground\">{a}</dd>\n            </div>\n          ))}\n        </dl>\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

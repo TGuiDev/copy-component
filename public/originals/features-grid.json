@@ -1,0 +1,11 @@
+{
+  "name": "features-grid",
+  "title": "Recursos em grade",
+  "description": "Seis recursos com ícone, título e uma frase.",
+  "files": [
+    {
+      "path": "components/features-grid.tsx",
+      "content": "import { Bell, CalendarDays, FileText, Lock, Repeat, Users } from \"lucide-react\";\n\nconst features = [\n  { icon: CalendarDays, title: \"Agenda compartilhada\", text: \"A equipe vê os mesmos horários, em qualquer aparelho.\" },\n  { icon: Bell, title: \"Lembretes por mensagem\", text: \"O cliente é avisado na véspera e confirma com um toque.\" },\n  { icon: Repeat, title: \"Horários recorrentes\", text: \"Repita semanalmente e altere só o dia que mudou.\" },\n  { icon: Users, title: \"Fichas de clientes\", text: \"Histórico e preferências ao lado de cada horário.\" },\n  { icon: FileText, title: \"Relatório mensal\", text: \"Atendimentos, faltas e receita em uma página.\" },\n  { icon: Lock, title: \"Acesso por função\", text: \"Cada pessoa vê apenas o que precisa para trabalhar.\" },\n];\n\nexport function FeaturesGrid() {\n  return (\n    <section className=\"py-16 md:py-24\">\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <h2 className=\"max-w-xl text-3xl font-semibold tracking-tight text-balance md:text-4xl\">\n          Menos tempo marcando, mais tempo atendendo\n        </h2>\n        <ul className=\"mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3\">\n          {features.map(({ icon: Icon, title, text }) => (\n            <li key={title}>\n              <Icon className=\"size-6\" aria-hidden />\n              <h3 className=\"mt-4 font-medium\">{title}</h3>\n              <p className=\"mt-1 text-muted-foreground\">{text}</p>\n            </li>\n          ))}\n        </ul>\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

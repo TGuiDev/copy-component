@@ -1,0 +1,11 @@
+{
+  "name": "contact-channels",
+  "title": "Canais de contato",
+  "description": "Quatro formas de falar com a empresa e o prazo de resposta.",
+  "files": [
+    {
+      "path": "components/contact-channels.tsx",
+      "content": "import { Mail, MapPin, MessageCircle, Phone } from \"lucide-react\";\n\nconst channels = [\n  { icon: MessageCircle, title: \"Chat\", text: \"Dúvidas rápidas sobre a conta\", action: \"Abrir o chat\", time: \"Resposta em 5 minutos\" },\n  { icon: Mail, title: \"E-mail\", text: \"Pedidos com arquivos ou detalhes\", action: \"oi@exemplo.com.br\", time: \"Resposta em 1 dia útil\" },\n  { icon: Phone, title: \"Telefone\", text: \"Problemas que não podem esperar\", action: \"(11) 5555-0100\", time: \"Segunda a sexta, 9h às 18h\" },\n  { icon: MapPin, title: \"Escritório\", text: \"Visitas com horário marcado\", action: \"Ver no mapa\", time: \"São Paulo, SP\" },\n];\n\nexport function ContactChannels() {\n  return (\n    <section className=\"py-16 md:py-24\">\n      <div className=\"mx-auto max-w-5xl px-6\">\n        <h2 className=\"text-3xl font-semibold tracking-tight md:text-4xl\">Fale com a gente</h2>\n        <ul className=\"mt-10 grid overflow-hidden rounded-xl border sm:grid-cols-2\">\n          {channels.map(({ icon: Icon, title, text, action, time }) => (\n            <li key={title} className=\"-mt-px -ml-px border-t border-l p-6 md:p-8\">\n              <Icon className=\"size-5\" aria-hidden />\n              <h3 className=\"mt-4 font-medium\">{title}</h3>\n              <p className=\"text-muted-foreground\">{text}</p>\n              <a href=\"#\" className=\"mt-4 inline-block font-medium underline underline-offset-4\">{action}</a>\n              <p className=\"mt-1 text-sm text-muted-foreground\">{time}</p>\n            </li>\n          ))}\n        </ul>\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

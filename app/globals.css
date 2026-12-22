@@ -1,0 +1,38 @@
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+
+@theme {
+  --color-desk: #dfe5ee;
+  --color-ink: #1c2660;
+  --color-carbon: #3446c4;
+  --color-soft: #56608f;
+  --color-line: #b9c3da;
+  --color-white-copy: #fdfeff;
+  --color-yellow-copy: #fdf0a3;
+  --color-pink-copy: #fbccd6;
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "Martian Mono Variable", ui-monospace, monospace;
+}
+@layer base {
+  html { background: var(--color-desk); color: var(--color-ink); }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-carbon); outline-offset: 2px; }
+  ::selection { background: var(--color-carbon); color: white; }
+}
+/* As três vias: folhas empilhadas atrás do campo de busca. */
+.sheets { position: relative; }
+.sheets::before, .sheets::after { content: ""; position: absolute; inset: 0; z-index: -1; border: 1px solid var(--color-line); }
+.sheets::before { background: var(--color-yellow-copy); transform: translate(10px, 10px); }
+.sheets::after { background: var(--color-pink-copy); transform: translate(20px, 20px); z-index: -2; }
+@media (prefers-reduced-motion: no-preference) {
+  .sheets::before { animation: slip-1 .5s cubic-bezier(.2, .8, .2, 1) backwards .1s; }
+  .sheets::after { animation: slip-2 .5s cubic-bezier(.2, .8, .2, 1) backwards .18s; }
+  @keyframes slip-1 { from { transform: none; } }
+  @keyframes slip-2 { from { transform: none; } }
+}
+.code {
+  --sh-class: #7a3200; --sh-identifier: #1c2660; --sh-sign: #56608f; --sh-string: #0b5d4a; --sh-keyword: #a01552;
+  --sh-comment: #606a8f; --sh-jsxliterals: #1c2660; --sh-property: #1f46a8; --sh-entity: #1f46a8;
+}
